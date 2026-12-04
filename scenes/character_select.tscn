@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://b8bdx5trqv1yu"]
+
+[ext_resource type="Script" uid="uid://60ypmb7lbtrc" path="res://scripts/character_select.gd" id="1_jgus3"]
+[ext_resource type="Texture2D" uid="uid://d7tjlqrrf5ih" path="res://assets/character-select.png" id="2_bow2h"]
+[ext_resource type="Texture2D" uid="uid://c54hurexgb8um" path="res://assets/pix clash/pixclash icons/baby-head.png" id="3_bow2h"]
+[ext_resource type="Texture2D" uid="uid://2dl8igfl31x8" path="res://assets/pix clash/pixclash icons/bumblebee.png" id="4_fa52j"]
+[ext_resource type="Texture2D" uid="uid://bjfre5agntqgh" path="res://assets/pix clash/pixclash icons/barbarian.png" id="5_5wdeo"]
+[ext_resource type="SpriteFrames" uid="uid://drpx6aoo6evrn" path="res://assets/showcase_frames.tres" id="5_fa52j"]
+
+[sub_resource type="SystemFont" id="SystemFont_ssw3a"]
+font_names = PackedStringArray("Impact")
+
+[sub_resource type="SystemFont" id="SystemFont_a6qlk"]
+font_names = PackedStringArray("Impact", "Comic Sans MS")
+
+[sub_resource type="SystemFont" id="SystemFont_a25dd"]
+font_names = PackedStringArray("Impact")
+
+[node name="Character Select" type="Control" unique_id=1032776350]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1282.0
+offset_bottom = 716.0
+script = ExtResource("1_jgus3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1076755056]
+modulate = Color(0.6509804, 0.6509804, 0.6509804, 1)
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1279.0
+offset_bottom = 720.0
+texture = ExtResource("2_bow2h")
+expand_mode = 1
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusLabel" type="Label" parent="." unique_id=976455448]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -191.0
+offset_top = -2.0
+offset_right = 193.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_ssw3a")
+theme_override_font_sizes/font_size = 32
+text = "PLAYER 1: Pick 3 Characters."
+horizontal_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1448760606]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -205.0
+offset_top = -122.0
+offset_right = 205.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 25
+columns = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Baby Head" type="Button" parent="GridContainer" unique_id=2053347807]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+icon = ExtResource("3_bow2h")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="GridContainer/Baby Head" unique_id=491048744]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.033333335
+anchor_top = 0.016666668
+anchor_right = 0.041666668
+anchor_bottom = 0.016666668
+offset_left = 33.0
+offset_top = 88.0
+offset_right = 93.0
+offset_bottom = 111.0
+theme_override_fonts/font = SubResource("SystemFont_a6qlk")
+text = "Baby Head"
+metadata/_edit_use_anchors_ = true
+
+[node name="BumbleBee" type="Button" parent="GridContainer" unique_id=239887939]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+icon = ExtResource("4_fa52j")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="GridContainer/BumbleBee" unique_id=1229703158]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.083333336
+anchor_top = 0.016666668
+anchor_right = 0.075
+anchor_bottom = 0.016666668
+offset_left = 33.0
+offset_top = 88.0
+offset_right = 93.0
+offset_bottom = 111.0
+theme_override_fonts/font = SubResource("SystemFont_a6qlk")
+text = "Bumble Bee"
+metadata/_edit_use_anchors_ = true
+
+[node name="Barbarian" type="Button" parent="GridContainer" unique_id=909819252]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+icon = ExtResource("5_5wdeo")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="GridContainer/Barbarian" unique_id=311287694]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.083333336
+anchor_top = 0.016666668
+anchor_right = 0.075
+anchor_bottom = 0.016666668
+offset_left = 33.0
+offset_top = 88.0
+offset_right = 93.0
+offset_bottom = 111.0
+theme_override_fonts/font = SubResource("SystemFont_a6qlk")
+text = "Barbarian"
+metadata/_edit_use_anchors_ = true
+
+[node name="P1Showcase" type="VBoxContainer" parent="." unique_id=2065454817]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 255.0
+offset_right = 395.0
+offset_bottom = 455.0
+
+[node name="Slot1" type="TextureRect" parent="P1Showcase" unique_id=1352296067]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="P1Showcase/Slot1" unique_id=1653509875]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_a25dd")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimatedShowcase" type="AnimatedSprite2D" parent="P1Showcase" unique_id=422454275]
+position = Vector2(146, 110.00003)
+scale = Vector2(1.0089736, 0.9459111)
+sprite_frames = ExtResource("5_fa52j")
+animation = &"Barbarian"
+
+[node name="P2Showcase" type="VBoxContainer" parent="." unique_id=1192751873]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 255.0
+offset_right = 395.0
+offset_bottom = 455.0
+
+[node name="Slot1" type="TextureRect" parent="P2Showcase" unique_id=432361927]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="P2Showcase/Slot1" unique_id=1899358192]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_a25dd")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimatedShowcase" type="AnimatedSprite2D" parent="P2Showcase" unique_id=1060205333]
+position = Vector2(968.00006, 123)
+scale = Vector2(1.0089736, 0.9459111)
+sprite_frames = ExtResource("5_fa52j")
+animation = &"Barbarian"
+flip_h = true
+
+[node name="FightButton" type="Button" parent="." unique_id=1443219215]
+custom_minimum_size = Vector2(260, 60)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -102.0
+offset_right = 130.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+disabled = true
+text = "START BATTLE!"
+
+[connection signal="pressed" from="GridContainer/Baby Head" to="." method="_on_baby_head_pressed"]
+[connection signal="pressed" from="GridContainer/BumbleBee" to="." method="_on_bumble_bee_pressed"]
+[connection signal="pressed" from="GridContainer/Barbarian" to="." method="_on_barbarian_pressed"]
+[connection signal="pressed" from="FightButton" to="." method="_on_fight_button_pressed"]

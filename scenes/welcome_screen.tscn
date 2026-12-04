@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dldw4q25sbmhf"]
+
+[ext_resource type="Script" uid="uid://cq4udvc4o55gj" path="res://scripts/welcome_screen.gd" id="1_l7j8c"]
+[ext_resource type="Texture2D" uid="uid://b0boy386gbvpr" path="res://assets/login.png" id="2_gbctg"]
+
+[sub_resource type="SystemFont" id="SystemFont_l7j8c"]
+font_names = PackedStringArray("Impact")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_435n4"]
+bg_color = Color(1, 0.7176471, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0.11372549, 0.043137256, 0.16862746, 1)
+shadow_size = 2
+shadow_offset = Vector2(0, 6)
+
+[node name="WelcomeScreen" type="Control" unique_id=1079733562]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_l7j8c")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=745507235]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+offset_right = 1237.0
+offset_bottom = 678.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_gbctg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Button" type="Button" parent="." unique_id=1452519059]
+layout_mode = 0
+offset_left = 464.0
+offset_top = 456.0
+offset_right = 804.0
+offset_bottom = 546.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.5686275, 0, 1)
+theme_override_colors/font_outline_color = Color(0.1764706, 0.078431375, 0.34117648, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_l7j8c")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_435n4")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_435n4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_435n4")
+text = "Start"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

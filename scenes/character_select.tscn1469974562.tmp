@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://b8bdx5trqv1yu"]
+
+[ext_resource type="Script" uid="uid://60ypmb7lbtrc" path="res://scripts/character_select.gd" id="1_jgus3"]
+[ext_resource type="Texture2D" uid="uid://d7tjlqrrf5ih" path="res://assets/character-select.png" id="2_bow2h"]
+[ext_resource type="Texture2D" uid="uid://c54hurexgb8um" path="res://assets/pix clash/pixclash icons/baby-head.png" id="3_bow2h"]
+
+[sub_resource type="SystemFont" id="SystemFont_ssw3a"]
+font_names = PackedStringArray("Impact")
+
+[sub_resource type="SystemFont" id="SystemFont_a6qlk"]
+font_names = PackedStringArray("Impact", "Comic Sans MS")
+
+[sub_resource type="SystemFont" id="SystemFont_a25dd"]
+font_names = PackedStringArray("Impact")
+
+[sub_resource type="SystemFont" id="SystemFont_v8yor"]
+font_names = PackedStringArray("Impact")
+
+[sub_resource type="SystemFont" id="SystemFont_w1hxv"]
+font_names = PackedStringArray("Impact")
+
+[sub_resource type="SystemFont" id="SystemFont_ucn73"]
+font_names = PackedStringArray("Impact")
+
+[sub_resource type="SystemFont" id="SystemFont_4l7dk"]
+font_names = PackedStringArray("Impact")
+
+[sub_resource type="SystemFont" id="SystemFont_fg7gp"]
+font_names = PackedStringArray("Impact")
+
+[node name="Character Select" type="Control" unique_id=1032776350]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1282.0
+offset_bottom = 716.0
+script = ExtResource("1_jgus3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1076755056]
+modulate = Color(0.6509804, 0.6509804, 0.6509804, 1)
+layout_mode = 0
+offset_left = 1.0
+offset_top = -1.0
+offset_right = 1279.0
+offset_bottom = 720.0
+texture = ExtResource("2_bow2h")
+expand_mode = 1
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="StatusLabel" type="Label" parent="." unique_id=976455448]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -191.0
+offset_top = -2.0
+offset_right = 193.0
+offset_bottom = 54.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_ssw3a")
+theme_override_font_sizes/font_size = 32
+text = "PLAYER 1: Pick 3 Characters."
+horizontal_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1448760606]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -205.0
+offset_top = -122.0
+offset_right = 205.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 25
+columns = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="Baby Head" type="Button" parent="GridContainer" unique_id=2053347807]
+custom_minimum_size = Vector2(120, 120)
+custom_maximum_size = Vector2(120, 120)
+layout_mode = 2
+icon = ExtResource("3_bow2h")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="GridContainer/Baby Head" unique_id=491048744]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.016666668
+anchor_top = 0.016666668
+anchor_right = -0.008333334
+anchor_bottom = 0.016666668
+offset_left = 33.0
+offset_top = 88.0
+offset_right = 93.0
+offset_bottom = 111.0
+theme_override_fonts/font = SubResource("SystemFont_a6qlk")
+text = "WARRIOR"
+metadata/_edit_use_anchors_ = true
+
+[node name="P1Showcase" type="VBoxContainer" parent="." unique_id=2065454817]
+layout_mode = 0
+offset_left = 95.16531
+offset_top = 55.681976
+offset_right = 295.1653
+offset_bottom = 663.682
+
+[node name="Slot1" type="TextureRect" parent="P1Showcase" unique_id=1352296067]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="P1Showcase/Slot1" unique_id=1653509875]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_a25dd")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Slot2" type="TextureRect" parent="P1Showcase" unique_id=1546360214]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="P1Showcase/Slot2" unique_id=1517744889]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_v8yor")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Slot3" type="TextureRect" parent="P1Showcase" unique_id=249442474]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="P1Showcase/Slot3" unique_id=1730131810]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_w1hxv")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="P2Showcase" type="VBoxContainer" parent="." unique_id=1584043748]
+layout_mode = 0
+offset_left = 936.8386
+offset_top = 67.10855
+offset_right = 1136.8386
+offset_bottom = 675.1085
+
+[node name="Slot1" type="TextureRect" parent="P2Showcase" unique_id=1529331197]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+flip_h = true
+
+[node name="NameLabel" type="Label" parent="P2Showcase/Slot1" unique_id=1035823190]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_ucn73")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Slot2" type="TextureRect" parent="P2Showcase" unique_id=1163002907]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+flip_h = true
+
+[node name="NameLabel" type="Label" parent="P2Showcase/Slot2" unique_id=1150634070]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_4l7dk")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Slot3" type="TextureRect" parent="P2Showcase" unique_id=1180323902]
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+flip_h = true
+
+[node name="NameLabel" type="Label" parent="P2Showcase/Slot3" unique_id=2017438320]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = SubResource("SystemFont_fg7gp")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="FightButton" type="Button" parent="." unique_id=1443219215]
+custom_minimum_size = Vector2(260, 60)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -102.0
+offset_right = 130.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+disabled = true
+text = "START BATTLE!"
+
+[connection signal="pressed" from="GridContainer/Baby Head" to="." method="_on_warriorbtn_pressed"]
+[connection signal="pressed" from="FightButton" to="." method="_on_fight_button_pressed"]

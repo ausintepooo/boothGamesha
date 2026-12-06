@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://lfcxhwi8jutt"]
 
-[ext_resource type="Script" uid="uid://cq5vemvc8vkc2" path="res://baby_head.gd" id="1_t5ogx"]
+[ext_resource type="Script" uid="uid://cq5vemvc8vkc2" path="res://scripts/baby_head.gd" id="1_t5ogx"]
 [ext_resource type="Texture2D" uid="uid://b1r426k1f4wp0" path="res://assets/pix clash/babything/attack3 (1).png" id="2_4d06t"]
 [ext_resource type="Texture2D" uid="uid://cj0nq6qnlqna4" path="res://assets/pix clash/babything/hurt.png" id="3_okal6"]
 [ext_resource type="Texture2D" uid="uid://bgs8w4guv8c8v" path="res://assets/pix clash/babything/idle (1).png" id="4_xpa2b"]

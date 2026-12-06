@@ -12,8 +12,24 @@ extends Control
 
 var showcase_scales = {
 	"Baby Head": Vector2(1.0, 1.0),
-	"Bumble Bee": Vector2(2.8, 2.8),
-	"Barbarian": Vector2(2.8, 2.8)
+	"Bumble Bee": Vector2(3.0, 3.0),
+	"Barbarian": Vector2(2.5, 2.5),
+	"Rick": Vector2(1.0, 1.0),
+	"Allen": Vector2(0.9, 0.9),
+	"Samurai": Vector2(6.8, 6.8),
+	"Ninja": Vector2(6.8, 6.8),
+	"Raider": Vector2(6.8, 6.8)
+	
+}
+var showcase_offsets = {
+	"Baby Head": Vector2(0, 0),
+	"Bumble Bee": Vector2(0, 0),
+	"Barbarian": Vector2(0, 0),
+	"Rick": Vector2(0, 0),
+	"Allen": Vector2(0, 0),
+	"Samurai": Vector2(25, -27),
+	"Ninja": Vector2(0, -15),
+	"Raider": Vector2(0, -30)
 }
 
 func _ready():
@@ -41,6 +57,7 @@ func pick_character(char_name: String):
 		p1_anim.visible = true
 		p1_anim.play(char_name)
 		p1_anim.scale = showcase_scales.get(char_name, Vector2(1.0, 1.0))
+		p1_anim.offset = showcase_offsets.get(char_name, Vector2.ZERO)
 		
 		if p1_name_label:
 			p1_name_label.text = char_name.to_upper()
@@ -52,12 +69,9 @@ func pick_character(char_name: String):
 		p2_anim.visible = true
 		p2_anim.play(char_name)
 		p2_anim.scale = showcase_scales.get(char_name, Vector2(1.0, 1.0))
-		
-		# Pulang tint kay P2 kapag mirror match (pareho sila ng pinili ni P1)
-		if char_name in Global.p1_team:
-			p2_anim.modulate = Color(1.0, 0.5, 0.5)
-		else:
-			p2_anim.modulate = Color.WHITE
+		p2_anim.offset = showcase_offsets.get(char_name, Vector2.ZERO)
+		if char_name == "Samurai":
+			p2_anim.offset.x -= 45.0 
 			
 		if p2_name_label:
 			p2_name_label.text = char_name.to_upper()
@@ -85,5 +99,21 @@ func _on_bumble_bee_pressed():
 func _on_barbarian_pressed() -> void:
 	pick_character("Barbarian")
 	
-func _on_fight_button_pressed():
+func _on_barbarian_2_pressed() -> void:
+	pick_character("Rick")
+
+func _on_allen_pressed() -> void:
+	pick_character("Allen")
+
+func _on_samurai_pressed() -> void:
+	pick_character("Samurai")
+
+func _on_ninja_pressed() -> void:
+	pick_character("Ninja")
+
+func _on_raider_pressed() -> void:
+	pick_character("Raider")
+
+
+func _on_fight_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/battle_arena.tscn")

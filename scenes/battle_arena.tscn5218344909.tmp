@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cthjtcp6mrl3k"]
+
+[ext_resource type="Script" uid="uid://jarc0qijaoag" path="res://scripts/battle_arena.gd" id="1_d3rmf"]
+[ext_resource type="Texture2D" uid="uid://dc8l2306sxjnl" path="res://assets/battle-arena.png" id="1_tjiab"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ssw3a"]
+size = Vector2(1280, 130)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ssw3a"]
+a = Vector2(2, 594)
+b = Vector2(1, 0)
+
+[node name="BattleArena" type="Node2D" unique_id=1713487993]
+script = ExtResource("1_d3rmf")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2115499591]
+offset_right = 1280.0
+offset_bottom = 721.0
+texture = ExtResource("1_tjiab")
+expand_mode = 1
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=287378092]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=493375791]
+position = Vector2(640, 657)
+shape = SubResource("RectangleShape2D_ssw3a")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Floor" unique_id=1098822399]
+shape = SubResource("SegmentShape2D_ssw3a")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Floor" unique_id=1241162400]
+position = Vector2(1277, -2)
+shape = SubResource("SegmentShape2D_ssw3a")
+
+[node name="P1Spawn" type="Marker2D" parent="." unique_id=145699636]
+position = Vector2(301, 438)
+
+[node name="P2Spawn" type="Marker2D" parent="." unique_id=528188381]
+position = Vector2(981, 438)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2053385586]
+
+[node name="P1HealthBar" type="ProgressBar" parent="UI" unique_id=1545031440]
+offset_left = 95.0
+offset_top = 59.0
+offset_right = 575.0
+offset_bottom = 95.0
+
+[node name="P2HealthBar" type="ProgressBar" parent="UI" unique_id=1691433121]
+offset_left = 705.0
+offset_top = 59.0
+offset_right = 1185.0
+offset_bottom = 95.0
+fill_mode = 1
+
+[node name="TimerLabel" type="Label" parent="UI" unique_id=129146740]
+offset_left = 416.0
+offset_top = 13.0
+offset_right = 896.0
+offset_bottom = 49.0
+horizontal_alignment = 1
+
+[node name="BannerLabel" type="Label" parent="UI" unique_id=796833002]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,7 +1,7 @@
 extends Control
 
 func _ready() -> void:
-	pass
+	Global.play_menu_bgm()
 
 func _process(delta: float) -> void:
 	pass

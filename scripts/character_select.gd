@@ -3,7 +3,6 @@ extends Control
 @onready var status_label = $StatusLabel
 @onready var fight_button = $FightButton
 
-# P1 at P2 Showcase nodes
 @onready var p1_anim = $P1Showcase/AnimatedShowcase
 @onready var p1_name_label = $P1Showcase/NameLabel
 
@@ -42,8 +41,10 @@ var showcase_offsets = {
 }
 
 func _ready():
+	Global.play_menu_bgm()
 	Global.p1_team.clear()
 	Global.p2_team.clear()
+	
 	
 	fight_button.disabled = true
 	fight_button.focus_mode = Control.FOCUS_NONE
@@ -59,21 +60,20 @@ func _ready():
 	collect_character_buttons(self)
 	sort_buttons_grid_order()
 	
-	# Gumawa ng P1 (Blue) at P2 (Red) Selection Borders
 	p1_border = create_cursor_border(Color("#00b4ff"), 5)
 	p2_border = create_cursor_border(Color("#ff2a2a"), 5)
 	
-	# Hintayin ang 1 frame para sigurado ang final layout positions ng GridContainer
 	await get_tree().process_frame
 	update_cursor_visuals()
 	update_ui()
+
 func create_cursor_border(border_col: Color, thickness: int) -> Panel:
 	var box = Panel.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.z_index = 20
 	
 	var style = StyleBoxFlat.new()
-	style.draw_center = false # 100% HOLLOW / TRANSPARENT CENTER (Border lines lang!)
+	style.draw_center = false 
 	style.border_color = border_col
 	style.set_border_width_all(thickness)
 	style.set_corner_radius_all(4)
@@ -119,12 +119,10 @@ func detect_char_name(node_name: String) -> String:
 	if "ninja" in n: return "Ninja"
 	if "raider" in n: return "Raider"
 	return "Baby Head"
-
 func _input(event):
 	if char_buttons.is_empty():
 		return
 
-	# TURN 1: PLAYER 1 NAVIGATION & PICK
 	if Global.p1_team.size() < 1:
 		if event.is_action_pressed("p1_leftt"):
 			move_spatial(Vector2.LEFT)
@@ -140,7 +138,6 @@ func _input(event):
 			cursor_index = 0
 			update_cursor_visuals()
 
-	# TURN 2: PLAYER 2 NAVIGATION & PICK
 	elif Global.p2_team.size() < 1:
 		if event.is_action_pressed("p2_leftt"):
 			move_spatial(Vector2.LEFT)
@@ -155,11 +152,11 @@ func _input(event):
 			char_buttons[cursor_index].emit_signal("pressed")
 			update_cursor_visuals()
 
-	# BOTH LOCKED IN: PRESS START O A PARA MAG-FIGHT!
 	else:
 		if event.is_action_pressed("return_to_select") or event.is_action_pressed("p1_attack") or event.is_action_pressed("p2_attack"):
 			_on_fight_button_pressed()
 
+#for cursor
 func move_spatial(dir: Vector2):
 	var current_btn = char_buttons[cursor_index]
 	var current_center = current_btn.global_position + (current_btn.size * 0.5)
@@ -202,10 +199,10 @@ func move_spatial(dir: Vector2):
 
 	if best_index != cursor_index:
 		cursor_index = best_index
+		Global.play_cursor_sfx()
 		update_cursor_visuals()
 
 func update_cursor_visuals():
-	# P1 BLUE BORDER (Habang pumipili o kung naka-lock in na)
 	if Global.p1_team.size() < 1:
 		place_border_on_button(p1_border, char_buttons[cursor_index], 0.0)
 		p2_border.visible = false
@@ -213,13 +210,11 @@ func update_cursor_visuals():
 		if p1_locked_index >= 0 and p1_locked_index < char_buttons.size():
 			place_border_on_button(p1_border, char_buttons[p1_locked_index], 0.0)
 
-		# P2 RED BORDER (Bahagyang naka-inset nang 4px kung nakatapat sa P1 border para kita pareho!)
 		var p2_target_idx = cursor_index if Global.p2_team.size() < 1 else p2_locked_index
 		if p2_target_idx >= 0 and p2_target_idx < char_buttons.size():
 			var inset = 4.0 if p2_target_idx == p1_locked_index else 0.0
 			place_border_on_button(p2_border, char_buttons[p2_target_idx], inset)
 
-	# LIVE PREVIEW: Ipakita agad ang idle showcase ng naka-highlight na character!
 	if Global.p1_team.size() < 1 and cursor_index < button_char_names.size():
 		show_showcase(1, button_char_names[cursor_index], false)
 	elif Global.p2_team.size() < 1 and cursor_index < button_char_names.size():
@@ -244,12 +239,14 @@ func show_showcase(player_num: int, char_name: String, is_locked: bool):
 func pick_character(char_name: String):
 	if Global.p1_team.size() < 1:
 		Global.p1_team.append(char_name)
+		Global.play_select_sfx()
 		show_showcase(1, char_name, true)
-			
+
 	elif Global.p2_team.size() < 1:
 		Global.p2_team.append(char_name)
+		Global.play_select_sfx()
 		show_showcase(2, char_name, true)
-			
+
 	update_ui()
 
 func update_ui():

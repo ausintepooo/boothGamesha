@@ -66,6 +66,7 @@ var current_round: int = 1
 const WINS_NEEDED: int = 2
 
 func _ready():
+	Global.stop_menu_bgm()
 	setup_arcade_ui()
 	if rematch_button:
 		rematch_button.visible = false
